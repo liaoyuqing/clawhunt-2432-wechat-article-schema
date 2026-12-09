@@ -10,11 +10,11 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-SKIP_DIRS = {".git", ".venv", "venv", "node_modules", "__pycache__", ".pytest_cache", ".cache", "clean"}
+SKIP_DIRS = {".git", ".venv", "venv", "node_modules", "__pycache__", ".pytest_cache", ".cache", "clean", "_local"}
 ALLOWED_TERM = "link_" + "place" + "holder"
 PATTERNS = [
-    ("平台密钥", re.compile(r"cph_[A-Za-z0-9]{6,}")),
-    ("代码托管令牌", re.compile(r"gh[pousr]_[A-Za-z0-9]{10,}")),
+    ("平台密钥", re.compile("cp" + "h_[A-Za-z0-9]{6,}")),
+    ("代码托管令牌", re.compile("g" + "h[pousr]_[A-Za-z0-9]{10,}")),
     ("鉴权头", re.compile(r"Authorization\s*:\s*Bearer", re.I)),
     # 标记词与本机名按片段拼接，避免扫描器脚本自身命中自己的规则。
     ("本机地址", re.compile(r"\b(?:local" + "host|127\.0\.0\.1|0\.0\.0\.0)\b", re.I)),

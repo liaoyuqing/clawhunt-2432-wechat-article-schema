@@ -1,4 +1,4 @@
-command: python tools/ops/ac_report.py
+command: .venv\Scripts\python.exe tools/ops/ac_report.py
 AC	状态项	期望值	实测值	结论	证据文件
 AC1	titles=2 校验结论	fail titles minItems	fail titles minItems	OK	fixtures/ops/wechat/invalid-1.json
 AC1	titles=4 校验结论	fail titles maxItems	fail titles maxItems	OK	fixtures/ops/wechat/invalid-2.json

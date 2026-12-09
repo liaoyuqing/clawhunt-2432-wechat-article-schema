@@ -1,20 +1,20 @@
 $ .venv\Scripts\python.exe -m pytest -q --no-header -p no:cacheprovider -k titles_exactly_three
 ..                                                                       [100%]
-2 passed, 35 deselected in 0.16s
+2 passed, 35 deselected in 0.17s
 EXIT=0
 
 $ .venv\Scripts\python.exe -m pytest -q --no-header -p no:cacheprovider -k link_placeholder_const
 ....                                                                     [100%]
-4 passed, 33 deselected in 0.15s
+4 passed, 33 deselected in 0.19s
 EXIT=0
 
 $ .venv\Scripts\python.exe -m pytest -q --no-header -p no:cacheprovider -k valid_samples or invalid_samples or samples
 ...........                                                              [100%]
-11 passed, 26 deselected in 0.16s
+11 passed, 26 deselected in 0.20s
 EXIT=0
 
 $ .venv\Scripts\python.exe -m pytest -q --no-header -p no:cacheprovider -k test_meta_schema
 .                                                                        [100%]
-1 passed, 36 deselected in 0.18s
+1 passed, 36 deselected in 0.19s
 EXIT=0
 ALL_EXIT_ZERO=true

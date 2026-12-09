@@ -1,4 +1,4 @@
 command: .venv\Scripts\python.exe -m pytest -q --no-header -p no:cacheprovider
 .....................................                                    [100%]
-37 passed in 0.49s
+37 passed in 0.44s
 EXIT=0

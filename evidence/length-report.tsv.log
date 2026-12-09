@@ -1,4 +1,4 @@
-command: python tools/ops/length_report.py
+command: .venv\Scripts\python.exe tools/ops/length_report.py
 fixture	titles_len	summary	lead	sections	heading_max	body_max	signup_text	cover	total_chars	over_5000
 invalid-1	15/14	55	118	3	5	83	32	45	532	no
 invalid-2	15/14/13/12	55	118	3	5	83	32	45	557	no

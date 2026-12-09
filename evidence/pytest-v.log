@@ -40,5 +40,5 @@ tests/test_wechat_schema.py::test_link_const_is_effective PASSED         [ 94%]
 tests/test_wechat_schema.py::test_closed_objects_are_effective PASSED    [ 97%]
 tests/test_wechat_schema.py::test_gateway_registration_stub PASSED       [100%]
 
-============================= 37 passed in 0.79s ==============================
+============================= 37 passed in 0.66s ==============================
 EXIT=0
