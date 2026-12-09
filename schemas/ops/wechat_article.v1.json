@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:member-space:ops:wechat_article:v1",
+  "title": "会员空间平台 · 公众号推文输出 v1",
+  "description": "模型输出结构：标题候选、摘要、导语、分节正文、报名区块与封面图文字说明。校验通过的内容只进入人工复核队列，不得直接对外发送。全文总字数上限由后置检查器负责，本 Schema 不重复实现。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "titles",
+    "summary",
+    "lead",
+    "sections",
+    "signup_block",
+    "cover_image_brief"
+  ],
+  "properties": {
+    "titles": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "标题候选，正好 3 项；每项按字符计不超过 64 字。",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64
+      }
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "description": "推文摘要，不超过 120 字。"
+    },
+    "lead": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300,
+      "description": "导语，不超过 300 字。"
+    },
+    "sections": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 8,
+      "description": "分节正文，3 到 8 项。",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "heading",
+          "kind",
+          "body"
+        ],
+        "properties": {
+          "heading": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "description": "小节标题，不超过 20 字。"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "highlights",
+              "speakers",
+              "agenda",
+              "signup",
+              "notes",
+              "other"
+            ],
+            "description": "小节类型，六选一。"
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1500,
+            "description": "小节正文，不超过 1500 字。"
+          }
+        }
+      }
+    },
+    "signup_block": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text",
+        "link_placeholder"
+      ],
+      "description": "报名区块。费用文案由运营配置原样引用，AI 不计算金额；报名地址由渲染层填入固定记号。",
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "报名引导文案，不超过 200 字。"
+        },
+        "link_placeholder": {
+          "const": "{{signup_link}}",
+          "description": "报名地址记号，常量固定，渲染层按此记号替换为真实地址。"
+        },
+        "fee_text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "费用文案，可选。存在时只能由运营配置原样引用，模型不得改写或自行计算金额；其他层级不允许出现费用字段。"
+        }
+      }
+    },
+    "cover_image_brief": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "description": "封面图文字说明，仅给设计师参考，不超过 200 字。"
+    },
+    "lint_issues": {
+      "type": "array",
+      "description": "系统写入的检查提示，模型不输出该字段；顶层可选。",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "检查项编码，由后置检查器写入。"
+          },
+          "message": {
+            "type": "string",
+            "description": "检查项说明，由后置检查器写入。"
+          }
+        }
+      }
+    }
+  }
+}

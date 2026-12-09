@@ -1,0 +1,8 @@
+command: .venv\Scripts\python.exe -c "print python / jsonschema / pytest versions"
+python 3.11.16
+jsonschema 4.26.0
+pytest 8.4.2
+EXIT=0
+command: node -v
+v26.13.1
+EXIT=0

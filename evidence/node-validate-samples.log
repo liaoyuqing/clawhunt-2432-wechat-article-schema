@@ -1,0 +1,13 @@
+command: node tools/ops/validate_samples.mjs
+invalid-1.json	fail	fail	titles minItems
+invalid-2.json	fail	fail	titles maxItems
+invalid-3.json	fail	fail	signup_block.link_placeholder const
+invalid-4.json	fail	fail	sections[2].kind enum
+invalid-5.json	fail	fail	sections[1].body maxLength
+valid-1.json	pass	pass	
+valid-2.json	pass	pass	
+valid-3.json	pass	pass	
+valid-4.json	pass	pass	
+valid-5.json	pass	pass	
+MATCH_EXPECTATION=true
+EXIT=0

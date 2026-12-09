@@ -1,0 +1,27 @@
+command: python tools/ops/ac_report.py
+AC	状态项	期望值	实测值	结论	证据文件
+AC1	titles=2 校验结论	fail titles minItems	fail titles minItems	OK	fixtures/ops/wechat/invalid-1.json
+AC1	titles=4 校验结论	fail titles maxItems	fail titles maxItems	OK	fixtures/ops/wechat/invalid-2.json
+AC1	titles=3 校验结论	pass	pass	OK	fixtures/ops/wechat/valid-1.json
+AC2	link_placeholder={{link}}	fail signup_block.link_placeholder const	fail signup_block.link_placeholder const	OK	tests/test_wechat_schema.py::test_link_placeholder_const
+AC2	link_placeholder={{signup_url}}	fail signup_block.link_placeholder const	fail signup_block.link_placeholder const	OK	tests/test_wechat_schema.py::test_link_placeholder_const
+AC2	link_placeholder=(空串)	fail signup_block.link_placeholder const	fail signup_block.link_placeholder const	OK	tests/test_wechat_schema.py::test_link_placeholder_const
+AC2	link_placeholder={{signup_link}}	pass	pass	OK	fixtures/ops/wechat/valid-1.json
+AC3	valid-1	pass	pass	OK	fixtures/ops/wechat/valid-1.json
+AC3	valid-2	pass	pass	OK	fixtures/ops/wechat/valid-2.json
+AC3	valid-3	pass	pass	OK	fixtures/ops/wechat/valid-3.json
+AC3	valid-4	pass	pass	OK	fixtures/ops/wechat/valid-4.json
+AC3	valid-5	pass	pass	OK	fixtures/ops/wechat/valid-5.json
+AC3	invalid-1 失败路径	fail titles minItems	fail titles minItems	OK	fixtures/ops/wechat/invalid-1.json
+AC3	invalid-2 失败路径	fail titles maxItems	fail titles maxItems	OK	fixtures/ops/wechat/invalid-2.json
+AC3	invalid-3 失败路径	fail signup_block.link_placeholder const	fail signup_block.link_placeholder const	OK	fixtures/ops/wechat/invalid-3.json
+AC3	invalid-4 失败路径	fail sections[2].kind enum	fail sections[2].kind enum	OK	fixtures/ops/wechat/invalid-4.json
+AC3	invalid-5 失败路径	fail sections[1].body maxLength	fail sections[1].body maxLength	OK	fixtures/ops/wechat/invalid-5.json
+AC3	合法通过计数	5	5	OK	evidence/pytest-q.log
+AC3	非法失败且路径命中计数	5	5	OK	evidence/pytest-q.log
+AC4	draft 2020-12 元模式校验	check_schema 无异常	check_schema 无异常	OK	schemas/ops/wechat_article.v1.json
+AC4	$schema 声明	https://json-schema.org/draft/2020-12/schema	https://json-schema.org/draft/2020-12/schema	OK	schemas/ops/wechat_article.v1.json
+注册	网关登记返回码	200	200	OK	evidence/gateway-register.log
+注册	回读内容一致	True	True	OK	evidence/gateway-register.log
+ROWS=23 MISMATCH=0
+EXIT=0

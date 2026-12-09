@@ -1,0 +1,13 @@
+command: python tools/ops/length_report.py
+fixture	titles_len	summary	lead	sections	heading_max	body_max	signup_text	cover	total_chars	over_5000
+invalid-1	15/14	55	118	3	5	83	32	45	532	no
+invalid-2	15/14/13/12	55	118	3	5	83	32	45	557	no
+invalid-3	15/14/13	55	118	3	5	83	32	45	545	no
+invalid-4	15/14/13	55	118	3	5	83	32	45	545	no
+invalid-5	15/14/13	55	118	3	5	1501	32	45	1971	no
+valid-1	15/14/13	55	118	3	5	83	32	45	545	no
+valid-2	64/11/12	120	300	3	20	1500	15	200	2520	no
+valid-3	17/17/14	58	112	8	5	47	23	35	656	no
+valid-4	16/10/15	48	117	4	4	46	24	42	474	no
+valid-5	18/16/12	53	124	5	4	50	26	46	561	no
+EXIT=0

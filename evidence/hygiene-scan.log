@@ -1,0 +1,5 @@
+command: .venv\Scripts\python.exe tools/ops/hygiene_scan.py
+scanned_files=33
+allowed_field_name_occurrences=62
+findings=0
+EXIT=0
